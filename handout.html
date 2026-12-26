@@ -32,13 +32,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 </table>
 <p>離散：P(X≥k)=1-P(X≤k-1)，P(X&gt;k)=1-P(X≤k)。between 是否含端點看有沒有 inclusive。連續分配含不含端點機率相同（常態近似二項要做連續校正，端點有差）。</p>
 <h2>第5章 離散機率分配</h2>
-<div class="card"><h3>5.1–5.4 離散機率表（依考試範圍使用）</h3>
-<p>E(X)=Σx·P(x)，Var(X)=Σx²·P(x)-[E(X)]²，所有 P(x) 加總為 1。</p>
-<p>例題：X = 0, 1, 2, 3，機率 0.1, 0.3, 0.4, 0.2。Find E(X), Var(X).</p>
-<p class="step">第 1 步，E(X)=0+0.3+0.8+0.6=<b style="color:#dc2626;font-size:21px">1.7</b></p>
-<p class="step">第 2 步，E(X²)=0+0.3+1.6+1.8=3.7</p>
-<p class="step">第 3 步，Var(X)=3.7-1.7²=<b style="color:#dc2626;font-size:21px">0.81</b>，σ=0.9</p>
-</div><div class="card"><h3>5.5 二項分配 Binomial</h3>
+<div class="card"><h3>5.5 二項分配 Binomial</h3>
 <p class="judge">判別：固定次數 n、每次成功/失敗、成功機率 p 不變、互相獨立（Bernoulli process（白努利過程））</p>
 <p>記號：X ~ B(n, p)，讀作 X 服從二項分配，參數 n、p</p>
 <p>關鍵字：n trials（n 次試驗）, probability of success（成功機率）, independent（獨立）</p>
@@ -71,11 +65,11 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p>常錯：μ 沒換時間單位；機率不能按比例縮放，要先換 μ 再算</p>
 <p>練習 5-2：每 30 分鐘平均 2 通電話，15 分鐘 0 通？</p>
 </div><div class="card"><h3>5.7 超幾何分配 Hypergeometric</h3>
-<p class="judge">判別：有限母體 N、成功 K 個、抽 n 個、不放回</p>
-<p>記號：X ~ Hypergeometric(N, K, n)，讀作 X 服從超幾何分配</p>
+<p class="judge">判別：有限母體 N、成功 r 個、抽 n 個、不放回</p>
+<p>記號：X ~ Hypergeometric(N, r, n)，讀作 X 服從超幾何分配</p>
 <p>關鍵字：without replacement（不放回）, population of N（母體 N 個）</p>
-<p>公式：P(X=x) = C(K,x)C(N-K,n-x)/C(N,n)</p>
-<p>E(X)=n(K/N)，Var 含有限母體修正 (N-n)/(N-1)</p>
+<p>公式：P(X=x) = C(r,x)C(N-r,n-x)/C(N,n)</p>
+<p>E(X)=n(r/N)，Var 含有限母體修正 (N-n)/(N-1)</p>
 <p class="q">題目：20 items, 5 defective, draw 4 without replacement. P(exactly 1 defective)?</p>
 <p class="tr">中譯：20 件 5 不良，不放回抽 4 件，恰 1 件不良？</p>
 <p>詳解：</p>
@@ -131,6 +125,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 </div><div class="card"><h3>6.4 指數分配 Exponential</h3>
 <p class="judge">判別：等待時間。關鍵字 time between（間隔時間）, waiting time（等待時間）</p>
 <p>記號：X ~ Exp(μ)，讀作 X 服從指數分配，平均 μ</p>
+<p>（無記憶性在課堂投影片中沒有教）</p>
 <p>平均 μ，Var(X)=μ²，P(X&gt;x)=e^(-x/μ)，P(X≤x)=1-e^(-x/μ)，無記憶性</p>
 <p class="q">題目：Mean waiting time 4 min. P(wait &gt; 4)? P(wait &gt; 8 | waited 4)?</p>
 <p class="tr">中譯：平均等 4 分鐘。等超過 4 分鐘？已等 4 分鐘，再等超過 4 分鐘？</p>
@@ -143,6 +138,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 </div><h2>第7章 抽樣與抽樣分配</h2>
 <div class="card"><h3>抽樣方法與偏誤</h3>
 <p>目標母體 vs 抽樣母體不一致 → 偏誤。簡單隨機、分層、系統、群集抽樣</p>
+<p>非機率抽樣：便利抽樣 convenience sampling（挑方便取得的對象）、判斷抽樣 judgment sampling（由專家挑認為有代表性的對象），都無法用機率評估代表性</p>
 <p>例：只調查圖書館學生估全校讀書時數 → 高估，選擇偏誤</p>
 </div><div class="card"><h3>7.3 點估計 Point Estimation</h3>
 <p>x̄ 估 μ，s 估 σ（除以 n-1，因為用 x̄ 代替 μ 會低估，自由度 n-1），p̄ 估 p</p>
@@ -168,6 +164,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 </div><div class="card"><h3>7.6 p̄ 抽樣分配</h3>
 <p>記號：p̄ ~ N(p, p(1-p)/n)（近似）</p>
 <p>E(p̄)=p，標準誤 √[p(1-p)/n]，np≥5 且 n(1-p)≥5 近似常態</p>
+<p>有限母體修正：n/N&gt;0.05 時，標準誤再乘 √[(N-n)/(N-1)]</p>
 <p>由來：p̄=X/n，X 二項，Var(p̄)=p(1-p)/n。p 同時是比例也是單人機率</p>
 <p class="q">題目：p=0.5, n=100. P(p̄&gt;0.6)?</p>
 <p class="tr">中譯：真比例 0.5、抽 100，樣本比例超過 0.6？</p>
@@ -187,9 +184,10 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p>x̄ 不偏且常態下最有效；s² 除 n-1 才不偏</p>
 </div><h2>8-1 區間估計（σ 已知）</h2>
 <p>公式：x̄ ± z·σ/√n</p>
+<p>注意：題目給的 s 若來自歷史資料（historical data），視為 σ 已知，用 z</p>
 <p>z 值：90% 用 1.645，95% 用 1.96，99% 用 2.576</p>
 <p>邊際誤差 E=zσ/√n（把握倍數 × 標準誤）</p>
-<p>樣本數 n=(zσ/E)²，無條件進位</p>
+<p>樣本數 n=(zσ/E)²，無條件進位（課本 8.3，只考到 8-1 可先跳過）</p>
 <p class="q">題目：x̄=80, σ=12, n=36. 95% CI? σ=10,E=2,95% required n?</p>
 <p class="tr">中譯：x̄=80、σ=12、n=36 求 95% 區間；σ=10、誤差 2、95% 需抽多少？</p>
 <p>詳解：</p>
@@ -235,7 +233,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="li">• z=2.00 → 0.9772</p>
 <p class="li">• z=2.576 → 0.9950（99% 區間用）</p>
 <p>查表規則：z 先四捨五入到小數兩位；z 超過 3.49 時 P(Z≤z)≈1，小於 -3.49 時≈0。</p>
-<p>需要查表的地方：常態、常態近似二項、x̄ 分配、p̄ 分配、區間估計選 z。不用查表：二項、卜瓦松、超幾何、均勻、指數（直接代公式）。</p>
+<p>需要查表的地方：常態、常態近似二項、x̄ 分配、p̄ 分配、區間估計選 z。二項、卜瓦松可代公式，也可查課本附錄 B（二項表 5、卜瓦松表 7）；表中是「恰好 x 次」的機率，at least / at most 要自己加總。超幾何、均勻、指數直接代公式。</p>
 <div class="card"><h3>標準常態累積表 P(Z ≤ z)</h3>
 <table>
 <tr><th>z</th><th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th><th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th></tr>
@@ -280,7 +278,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <tr><th>分配</th><th>機率或公式</th><th>期望值</th><th>變異數</th></tr>
 <tr><td>二項</td><td>C(n,x)p^x(1-p)^(n-x)</td><td>np</td><td>np(1-p)</td></tr>
 <tr><td>卜瓦松</td><td>e^(-μ)μ^x/x!</td><td>μ</td><td>μ</td></tr>
-<tr><td>超幾何</td><td>C(K,x)C(N-K,n-x)/C(N,n)</td><td>nK/N</td><td>n(K/N)(1-K/N)(N-n)/(N-1)</td></tr>
+<tr><td>超幾何</td><td>C(r,x)C(N-r,n-x)/C(N,n)</td><td>nr/N</td><td>n(r/N)(1-r/N)(N-n)/(N-1)</td></tr>
 <tr><td>均勻</td><td>長度/(b-a)</td><td>(a+b)/2</td><td>(b-a)²/12</td></tr>
 <tr><td>常態</td><td>z=(x-μ)/σ</td><td>μ</td><td>σ²</td></tr>
 <tr><td>指數</td><td>P(X&gt;x)=e^(-x/μ)</td><td>μ</td><td>μ²</td></tr>

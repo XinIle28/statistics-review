@@ -20,16 +20,16 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <tr><th>問題</th><th>二項 B(n,p)</th><th>卜瓦松 Poisson(μ)</th><th>超幾何</th></tr>
 <tr><td>情境</td><td>固定次數、成功/失敗</td><td>一段時間/空間內發生次數</td><td>有限母體抽樣</td></tr>
 <tr><td>關鍵字</td><td>n trials（n次試驗）, probability p（機率p）, independent（獨立）</td><td>on average（平均）, rate per hour（每小時比率）</td><td>without replacement（不放回）, population of N（母體N個）</td></tr>
-<tr><td>給的參數</td><td>n、p</td><td>μ</td><td>N、K、n</td></tr>
-<tr><td>X 上限</td><td>n</td><td>無上限</td><td>min(n,K)</td></tr>
-<tr><td>E(X)</td><td>np</td><td>μ</td><td>n(K/N)</td></tr>
-<tr><td>Var(X)</td><td>np(1-p)</td><td>μ</td><td>n(K/N)(1-K/N)(N-n)/(N-1)</td></tr>
+<tr><td>給的參數</td><td>n、p</td><td>μ</td><td>N、r、n</td></tr>
+<tr><td>X 上限</td><td>n</td><td>無上限</td><td>min(n,r)</td></tr>
+<tr><td>E(X)</td><td>np</td><td>μ</td><td>n(r/N)</td></tr>
+<tr><td>Var(X)</td><td>np(1-p)</td><td>μ</td><td>n(r/N)(1-r/N)(N-n)/(N-1)</td></tr>
 <tr><td>獨立？</td><td>是</td><td>是（事件獨立、發生率固定）</td><td>否（不放回）</td></tr>
 </table>
 <p>公式：</p>
 <p>二項：P(X=x) = C(n,x) p^x (1-p)^(n-x)</p>
 <p>卜瓦松：P(X=x) = e^(-μ) μ^x / x!</p>
-<p>超幾何：P(X=x) = C(K,x)C(N-K,n-x) / C(N,n)</p>
+<p>超幾何：P(X=x) = C(r,x)C(N-r,n-x) / C(N,n)</p>
 <h2>2. 連續分配判別表</h2>
 <table>
 <tr><th>問題</th><th>均勻 U(a,b)</th><th>常態 N(μ,σ²)</th><th>指數 Exp(μ)</th></tr>
@@ -68,7 +68,8 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p>95% 用 1.96</p>
 <p>99% 用 2.576</p>
 <p>邊際誤差：E = z·σ/√n</p>
-<p>樣本數：n = (zσ/E)²，無條件進位</p>
+<p>樣本數：n = (zσ/E)²，無條件進位（課本 8.3）</p>
+<p>s 來自歷史資料時，視為 σ 已知</p>
 <h2>E 與 Var 規則（推導全靠這幾條）</h2>
 <p>期望值規則：</p>
 <p class="li">• E(aX) = a·E(X)</p>

@@ -150,7 +150,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="step">第 2 步，計算：0.1353 × 8/6  </p>
 <p class="step">第 3 步，結果 ≈ <b style="color:#dc2626;font-size:21px">0.1804</b></p>
 </div><div class="card"><h3>第 5 題（超幾何）</h3>
-<p class="judge">判別：有限母體、不放回（每次機率會變）→ 超幾何 N=15, K=4, n=3  </p>
+<p class="judge">判別：有限母體、不放回（每次機率會變）→ 超幾何 N=15, r=4, n=3  </p>
 <p class="step">第 1 步，代公式：P(X=1) = C(4,1)C(11,2) / C(15,3)  </p>
 <p class="step">第 2 步，計算：(4×55)/455 = 220/455  </p>
 <p class="step">第 3 步，結果 ≈ <b style="color:#dc2626;font-size:21px">0.4835</b></p>
@@ -205,6 +205,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="step">第 3 步，區間 = 50 ± 3.92  </p>
 <p class="step">第 4 步，結果 = <b style="color:#dc2626;font-size:21px">(46.08, 53.92)</b></p>
 </div><div class="card"><h3>第 15 題（樣本數）</h3>
+<p>注意：課本 8.3，只考到 8-1 可跳過</p>
 <p class="judge">判別：樣本數決定  </p>
 <p class="step">第 1 步，95% 用 z = 1.96  </p>
 <p class="step">第 2 步，n = (zσ/E)² = (1.96×12/3)²  </p>
@@ -223,7 +224,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="step">第 3 步，P(X=0)=e^(-2)≈0.1353，P(X=1)=2e^(-2)≈0.2707  </p>
 <p class="step">第 4 步，1-0.1353-0.2707 = <b style="color:#dc2626;font-size:21px">0.5940</b></p>
 </div><div class="card"><h3>第 18 題（超幾何，累積）</h3>
-<p class="judge">判別：有限母體不放回 → 超幾何 N=15,K=7,n=5  </p>
+<p class="judge">判別：有限母體不放回 → 超幾何 N=15,r=7,n=5  </p>
 <p class="step">第 1 步，at least 4 = P(X=4)+P(X=5)  </p>
 <p class="step">第 2 步，P(X=4)=C(7,4)C(8,1)/C(15,5)=280/3003≈0.0932  </p>
 <p class="step">第 3 步，P(X=5)=C(7,5)/C(15,5)=21/3003≈0.0070  </p>
@@ -248,6 +249,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="step">第 4 步，z1=(139.5-150)/7.746≈-1.36，z2=(160.5-150)/7.746≈1.36  </p>
 <p class="step">第 5 步，P≈0.9131-0.0869=<b style="color:#dc2626;font-size:21px">0.8262</b></p>
 </div><div class="card"><h3>第 22 題（指數，條件/無記憶）</h3>
+<p>注意：無記憶性在投影片中沒有教</p>
 <p class="judge">判別：指數分配有無記憶性（卜瓦松算「次數」，指數算「兩次之間的時間」）  </p>
 <p class="step">第 1 步，無記憶：過去等多久不影響未來  </p>
 <p class="step">第 2 步，P(X&gt;10)=e^(-10/10)=e^(-1)  </p>
@@ -334,7 +336,7 @@ p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e
 <p class="step">第 1 步，P(X=1)=C(4,1)(0.25)(0.75)^3  </p>
 <p class="step">第 2 步，結果 ≈ <b style="color:#dc2626;font-size:21px">0.4219</b></p>
 </div><div class="card"><h3>第 37 題（對照 A：超幾何）</h3>
-<p class="judge">判別：不放回 → 機率會變 → 超幾何 N=20, K=5, n=4  </p>
+<p class="judge">判別：不放回 → 機率會變 → 超幾何 N=20, r=5, n=4  </p>
 <p class="step">第 1 步，P(X=1)=C(5,1)C(15,3)/C(20,4)  </p>
 <p class="step">第 2 步，=2275/4845 ≈ <b style="color:#dc2626;font-size:21px">0.4696</b>  </p>
 <p>對照：第 36 題只差「放回／不放回」</p>
