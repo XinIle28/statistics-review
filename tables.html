@@ -1,10 +1,20 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>判別表與題目</title>
-<style>body{font-family:"Microsoft JhengHei",sans-serif;max-width:920px;margin:0 auto;padding:40px 28px;line-height:2.1;font-size:19px;color:#222}
-h1{font-size:34px}h2{font-size:27px;margin-top:64px;border-bottom:3px solid #2563eb;padding-bottom:10px}
-h3{font-size:22px;margin-top:44px;color:#1d4ed8}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:18px}
-th,td{border:1px solid #bbb;padding:20px 22px;text-align:left;vertical-align:top;line-height:1.8}
-th{background:#eff6ff}p{margin:14px 0}.li{margin-left:28px}h2{background:#2563eb;color:#fff;padding:16px 24px;border-radius:16px;border:none}h3{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}table{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}body{background:#f8fafc}.card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px 32px;margin:28px 0;box-shadow:0 4px 16px rgba(0,0,0,.07)}.card h3{background:none;border:none;box-shadow:none;padding:0;margin-top:0}.q{font-weight:700;color:#1e3a8a;background:#eff6ff;padding:16px 20px;border-radius:12px}.tr{color:#475569}.sol{font-weight:700;color:#b45309;font-size:20px}.judge{font-weight:700;color:#7c3aed}.step{margin-left:20px}.step b{color:#dc2626}</style></head><body><h1>判別表</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>判別表</title>
+<style>body{font-family:"Microsoft JhengHei",sans-serif;max-width:920px;margin:0 auto;padding:40px 28px;line-height:2.1;font-size:19px;color:#222;background:#f8fafc}
+h1{font-size:34px}h2{font-size:27px;margin-top:64px;background:#2563eb;color:#fff;padding:16px 24px;border-radius:16px}
+h3{font-size:22px;margin-top:0;color:#1d4ed8}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;white-space:nowrap;margin:24px 0;font-size:18px;background:#fff}
+th,td{border:1px solid #bbb;padding:20px 22px;text-align:left;vertical-align:top;line-height:1.8}th{background:#eff6ff}
+p{margin:14px 0}.li{margin-left:28px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px 32px;margin:28px 0;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.q{font-weight:700;color:#1e3a8a;background:#eff6ff;padding:16px 20px;border-radius:12px}.tr{color:#475569}
+.judge{font-weight:700;color:#7c3aed}.step{margin-left:20px}</style></head><body><h1>判別表</h1>
+<h2>0. 總判別流程（由上往下，符合就停）</h2>
+<p class="li">1. confidence interval 或問要抽多少（sample size）→ 第 4 節</p>
+<p class="li">2. sample mean → x̄；sample proportion → p̄</p>
+<p class="li">3. 題目寫明分配（normally / uniformly distributed、exponential、Poisson、normal approximation）→ 照題目</p>
+<p class="li">4. 固定次數 n、成功機率 p、獨立 → 二項</p>
+<p class="li">5. 有限母體、without replacement → 超幾何</p>
+<p class="li">6. 一段時間/空間內的次數 → 卜瓦松；兩次事件之間的時間 → 指數</p>
+<p>關鍵字：at least k（≥k）、at most k（≤k）、more than k（&gt;k）、fewer than k（&lt;k）、between（介於）</p>
 <h2>1. 離散三分配判別表</h2>
 <table>
 <tr><th>問題</th><th>二項 B(n,p)</th><th>卜瓦松 Poisson(μ)</th><th>超幾何</th></tr>
@@ -14,7 +24,7 @@ th{background:#eff6ff}p{margin:14px 0}.li{margin-left:28px}h2{background:#2563eb
 <tr><td>X 上限</td><td>n</td><td>無上限</td><td>min(n,K)</td></tr>
 <tr><td>E(X)</td><td>np</td><td>μ</td><td>n(K/N)</td></tr>
 <tr><td>Var(X)</td><td>np(1-p)</td><td>μ</td><td>n(K/N)(1-K/N)(N-n)/(N-1)</td></tr>
-<tr><td>獨立？</td><td>是</td><td>極限下近似</td><td>否（不放回）</td></tr>
+<tr><td>獨立？</td><td>是</td><td>是（事件獨立、發生率固定）</td><td>否（不放回）</td></tr>
 </table>
 <p>公式：</p>
 <p>二項：P(X=x) = C(n,x) p^x (1-p)^(n-x)</p>
@@ -22,14 +32,15 @@ th{background:#eff6ff}p{margin:14px 0}.li{margin-left:28px}h2{background:#2563eb
 <p>超幾何：P(X=x) = C(K,x)C(N-K,n-x) / C(N,n)</p>
 <h2>2. 連續分配判別表</h2>
 <table>
-<tr><th>問題</th><th>均勻 U(a,b)</th><th>常態 N(μ,σ²)</th><th>指數</th></tr>
+<tr><th>問題</th><th>均勻 U(a,b)</th><th>常態 N(μ,σ²)</th><th>指數 Exp(μ)</th></tr>
 <tr><td>情境</td><td>區間內等機率</td><td>鐘形、身高分數</td><td>等待時間</td></tr>
-<tr><td>關鍵字</td><td>uniformly distributed between a and b（a到b均勻分布）</td><td>normally distributed（常態分布）, mean（平均）, standard deviation（標準差）</td><td>time between（間隔時間）, waiting time（等待時間）, exponential（指數）</td></tr>
+<tr><td>關鍵字</td><td>uniformly distributed between a and b（a到b均勻分布）</td><td>normally distributed（常態分布）；問一個人用 σ，問樣本平均看第 3 節</td><td>exponential（指數）, time between events（事件間隔）；只寫 waiting time 要再看分配</td></tr>
 <tr><td>機率算法</td><td>長度比 (d-c)/(b-a)</td><td>標準化 z=(x-μ)/σ 查表</td><td>P(X&gt;x)=e^(-x/μ)</td></tr>
 <tr><td>E(X)</td><td>(a+b)/2</td><td>μ</td><td>μ</td></tr>
 <tr><td>Var(X)</td><td>(b-a)²/12</td><td>σ²</td><td>μ²</td></tr>
 </table>
 <p>常態近似二項：</p>
+<p>關鍵字：normal approximation（常態近似）</p>
 <p>條件：np ≥ 5 且 n(1-p) ≥ 5</p>
 <p>μ = np</p>
 <p>σ = √[np(1-p)]</p>
@@ -50,10 +61,31 @@ th{background:#eff6ff}p{margin:14px 0}.li{margin-left:28px}h2{background:#2563eb
 <p>n/N &gt; 0.05 時</p>
 <p>標準誤再乘 √[(N-n)/(N-1)]</p>
 <h2>4. 區間估計（8-1，σ 已知）</h2>
+<p>適用：σ 已知，且母體常態或 n≥30</p>
 <p>公式：x̄ ± z·σ/√n</p>
 <p>z 值：</p>
 <p>90% 用 1.645</p>
 <p>95% 用 1.96</p>
 <p>99% 用 2.576</p>
 <p>邊際誤差：E = z·σ/√n</p>
-<p>樣本數：n = (zσ/E)²，無條件進位</p></body></html>
+<p>樣本數：n = (zσ/E)²，無條件進位</p>
+<h2>E 與 Var 規則（推導全靠這幾條）</h2>
+<p>期望值規則：</p>
+<p class="li">• E(aX) = a·E(X)</p>
+<p class="li">• E(X+b) = E(X) + b</p>
+<p class="li">• E(X+Y) = E(X) + E(Y)（不用獨立）</p>
+<p>變異數規則：</p>
+<p class="li">• Var(aX) = a²·Var(X)</p>
+<p class="li">• Var(X+b) = Var(X)</p>
+<p class="li">• 獨立時 Var(X+Y) = Var(X) + Var(Y)</p>
+<p class="li">• Var(X) = E(X²) - [E(X)]²</p>
+<p>標準差：</p>
+<p class="li">• σ = √Var</p>
+<p class="li">• σ(aX) = |a|·σ(X)</p>
+<p>記法：E 全部直接拆；Var 乘法要平方、加常數消失、相加要獨立。</p>
+<h2>解題提醒</h2>
+<p class="li">• 二項：at least k = 1 - P(X≤k-1)</p>
+<p class="li">• 卜瓦松：先把 μ 換成題目的時間單位</p>
+<p class="li">• 常態反查：先由機率查 z*，再算 x* = μ + z*σ</p>
+<p class="li">• 常態查表：大於用 1 減，介於用相減</p>
+<p class="li">• 指數：P(X≤x) = 1 - e^(-x/μ)，有無記憶性</p></body></html>
