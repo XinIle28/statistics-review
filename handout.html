@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>判別表與題目</title>
+<style>body{font-family:"Microsoft JhengHei",sans-serif;max-width:920px;margin:0 auto;padding:40px 28px;line-height:2.1;font-size:19px;color:#222}
+h1{font-size:34px}h2{font-size:27px;margin-top:64px;border-bottom:3px solid #2563eb;padding-bottom:10px}
+h3{font-size:22px;margin-top:44px;color:#1d4ed8}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;white-space:nowrap;margin:24px 0;font-size:18px}
+th,td{border:1px solid #bbb;padding:20px 22px;text-align:left;vertical-align:top;line-height:1.8}
+th{background:#eff6ff}p{margin:14px 0}.li{margin-left:28px}h2{background:#2563eb;color:#fff;padding:16px 24px;border-radius:16px;border:none}h3{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}table{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}body{background:#f8fafc}.card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px 32px;margin:28px 0;box-shadow:0 4px 16px rgba(0,0,0,.07)}.card h3{background:none;border:none;box-shadow:none;padding:0;margin-top:0}.q{font-weight:700;color:#1e3a8a;background:#eff6ff;padding:16px 20px;border-radius:12px}.tr{color:#475569}.sol{font-weight:700;color:#b45309;font-size:20px}.judge{font-weight:700;color:#7c3aed}.step{margin-left:20px}.step b{color:#dc2626}</style></head><body><h1>統計學期末複習講義（完整版）</h1>
+<p>範圍：第5章後半、第6章、第7章、8-1</p>
+<p>考試全英文：先認關鍵字 → 判別分配 → 套公式 → 查表</p>
+<h2>基礎工具：E 與 Var 規則</h2>
+<p>期望值規則：</p>
+<p class="li">• E(aX) = a·E(X)</p>
+<p class="li">• E(X+b) = E(X) + b</p>
+<p class="li">• E(X+Y) = E(X) + E(Y)（不用獨立）</p>
+<p>變異數規則：</p>
+<p class="li">• Var(aX) = a²·Var(X)</p>
+<p class="li">• Var(X+b) = Var(X)</p>
+<p class="li">• 獨立時 Var(X+Y) = Var(X) + Var(Y)</p>
+<p class="li">• Var(X) = E(X²) - [E(X)]²</p>
+<p>標準差 σ = √Var，單位跟原數據一樣。z = (x-μ)/σ 表示差幾倍標準差。</p>
+<h2>第5章 離散機率分配</h2>
+<div class="card"><h3>5.5 二項分配 Binomial</h3>
+<p class="judge">判別：固定次數 n、每次成功/失敗、成功機率 p 不變、互相獨立（Bernoulli process（白努利過程））</p>
+<p>記號：X ~ B(n, p)，讀作 X 服從二項分配，參數 n、p</p>
+<p>關鍵字：n trials（n 次試驗）, probability of success（成功機率）, independent（獨立）</p>
+<p>公式：P(X=x) = C(n,x) p^x (1-p)^(n-x)</p>
+<p>E(X) = np，Var(X) = np(1-p)</p>
+<p>為什麼 E=np：X 是 n 個 0/1 指示變數相加，每個期望值 p</p>
+<p class="q">題目：A basketball player makes 60% of free throws. In 10 attempts, P(exactly 7)?</p>
+<p class="tr">中譯：罰球命中率 60%，投 10 球恰進 7 球？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：固定 10 次、p=0.6 → 二項</p>
+<p class="step">第 1 步，P(X=7) = C(10,7)(0.6)^7(0.4)^3</p>
+<p class="step">第 2 步，C(10,7)=120</p>
+<p class="step">第 3 步，120×0.0280×0.064 ≈ <b style="color:#dc2626;font-size:21px">0.2150</b></p>
+<p>常錯：at least 要加總或用 1 減；p 是成功機率不要用反</p>
+<p>練習：硬幣丟 6 次，至少 5 次正面？答案 0.1094</p>
+</div><div class="card"><h3>5.6 卜瓦松分配 Poisson</h3>
+<p class="judge">判別：一段時間/空間內平均發生 μ 次，不知道總次數</p>
+<p>記號：X ~ Poisson(μ)，讀作 X 服從卜瓦松分配，參數 μ</p>
+<p>關鍵字：on average（平均）, rate of（比率）, per hour/day（每小時/每天）</p>
+<p>公式：P(X=x) = e^(-μ) μ^x / x!，E(X)=Var(X)=μ</p>
+<p>由來：二項 n→∞、p→0、np=μ 固定的極限</p>
+<p class="q">題目：Customers arrive at 12 per hour. P(at least 2 in 10 minutes)?</p>
+<p class="tr">中譯：客人平均每小時 12 位，10 分鐘至少 2 位？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：平均率 → 卜瓦松，先換單位</p>
+<p class="step">第 1 步，μ = 12×(10/60) = 2</p>
+<p class="step">第 2 步，at least 2 = 1-P(0)-P(1)</p>
+<p class="step">第 3 步，P(0)=e^(-2)=0.1353，P(1)=2e^(-2)=0.2707</p>
+<p class="step">第 4 步，結果 = <b style="color:#dc2626;font-size:21px">0.5940</b></p>
+<p>常錯：μ 沒換時間單位；機率不能按比例縮放，要先換 μ 再算</p>
+<p>練習：每 30 分鐘平均 2 通電話，15 分鐘 0 通？答案 0.3679</p>
+</div><div class="card"><h3>5.7 超幾何分配 Hypergeometric</h3>
+<p class="judge">判別：有限母體 N、成功 K 個、抽 n 個、不放回</p>
+<p>記號：X ~ Hypergeometric(N, K, n)，讀作 X 服從超幾何分配</p>
+<p>關鍵字：without replacement（不放回）, population of N（母體 N 個）</p>
+<p>公式：P(X=x) = C(K,x)C(N-K,n-x)/C(N,n)</p>
+<p>E(X)=n(K/N)，Var 含有限母體修正 (N-n)/(N-1)</p>
+<p class="q">題目：20 items, 5 defective, draw 4 without replacement. P(exactly 1 defective)?</p>
+<p class="tr">中譯：20 件 5 不良，不放回抽 4 件，恰 1 件不良？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：不放回 → 超幾何</p>
+<p class="step">第 1 步，P(X=1)=C(5,1)C(15,3)/C(20,4)</p>
+<p class="step">第 2 步，=(5×455)/4845</p>
+<p class="step">第 3 步，結果 ≈ <b style="color:#dc2626;font-size:21px">0.4696</b></p>
+<p>常錯：放回用二項、不放回用超幾何，不要混</p>
+<p>練習：10 人 3 女生選 4 人恰 2 女生？答案 0.4286</p>
+</div><h2>第6章 連續機率分配</h2>
+<div class="card"><h3>離散 vs 連續</h3>
+<p>離散：P(X=x) 是機率。連續：單一點機率 0，機率是曲線下面積，f(x) 是密度不是機率</p>
+</div><div class="card"><h3>6.1 均勻分配 Uniform</h3>
+<p class="judge">判別：區間 a–b 內等機率。關鍵字 uniformly distributed between（在…之間均勻分布）</p>
+<p>記號：X ~ U(a, b)，讀作 X 服從均勻分配</p>
+<p>f(x)=1/(b-a)，E=(a+b)/2，Var=(b-a)²/12，機率=長度比</p>
+<p class="q">題目：Bus every 15 min, arrive randomly. P(wait &gt; 10)?</p>
+<p class="tr">中譯：公車每 15 分鐘一班，隨機到站等超過 10 分鐘？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：等機率 → 均勻</p>
+<p class="step">第 1 步，P = (15-10)/15</p>
+<p class="step">第 2 步，結果 = <b style="color:#dc2626;font-size:21px">0.3333</b></p>
+</div><div class="card"><h3>6.2 常態分配 Normal</h3>
+<p class="judge">判別：鐘形。關鍵字 normally distributed（常態分布）, mean（平均數）, standard deviation（標準差）</p>
+<p>記號：X ~ N(μ, σ²)，讀作 X 服從常態分配，平均 μ、變異數 σ²；標準常態 Z ~ N(0,1)</p>
+<p>核心：z=(x-μ)/σ，查標準常態表。68-95-99.7 法則</p>
+<p class="q">題目：Heights N(170,10²). P(X&gt;190)? Top 10% cutoff?</p>
+<p class="tr">中譯：身高常態平均 170、標準差 10。超過 190？前 10% 門檻？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：常態 + 反查</p>
+<p class="step">第 1 步，z=(190-170)/10=2，P(z&gt;2)=0.0228</p>
+<p class="step">第 2 步，前 10% 查 z*=1.28</p>
+<p class="step">第 3 步，x*=170+1.28×10=<b style="color:#dc2626;font-size:21px">182.8</b>，機率 <b style="color:#dc2626;font-size:21px">0.0228</b></p>
+<p>常錯：大於用 1 減；反查先查 z 再還原 x</p>
+</div><div class="card"><h3>6.3 常態近似二項</h3>
+<p>條件 np≥5 且 n(1-p)≥5；μ=np，σ=√[np(1-p)]；連續校正 ±0.5</p>
+<p class="q">題目：n=100, p=0.2. Approximate P(X≤15).</p>
+<p class="tr">中譯：二項 n=100,p=0.2，常態近似 P(X≤15)。</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：n 大 → 常態近似</p>
+<p class="step">第 1 步，檢查 np=20≥5，n(1-p)=80≥5 ✓</p>
+<p class="step">第 2 步，μ=20，σ=√(100×0.2×0.8)=4</p>
+<p class="step">第 3 步，連續校正 ≤15 用 15.5</p>
+<p class="step">第 4 步，z=(15.5-20)/4=-1.13</p>
+<p class="step">第 5 步，查表 = <b style="color:#dc2626;font-size:21px">0.1292</b></p>
+<p>常錯：忘記連續校正；≥k 用 k-0.5，≤k 用 k+0.5</p>
+</div><div class="card"><h3>6.4 指數分配 Exponential</h3>
+<p class="judge">判別：等待時間。關鍵字 time between（間隔時間）, waiting time（等待時間）</p>
+<p>記號：X ~ Exp(μ)，讀作 X 服從指數分配，平均 μ</p>
+<p>平均 μ，P(X&gt;x)=e^(-x/μ)，P(X≤x)=1-e^(-x/μ)，無記憶性</p>
+<p class="q">題目：Mean waiting time 4 min. P(wait &gt; 4)? P(wait &gt; 8 | waited 4)?</p>
+<p class="tr">中譯：平均等 4 分鐘。等超過 4 分鐘？已等 4 分鐘，再等超過 4 分鐘？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：等待時間 → 指數，無記憶</p>
+<p class="step">第 1 步，P(X&gt;4)=e^(-4/4)=e^(-1)=0.3679</p>
+<p class="step">第 2 步，無記憶性，條件機率相同</p>
+<p class="step">第 3 步，結果都是 <b style="color:#dc2626;font-size:21px">0.3679</b></p>
+</div><h2>第7章 抽樣與抽樣分配</h2>
+<div class="card"><h3>抽樣方法與偏誤</h3>
+<p>目標母體 vs 抽樣母體不一致 → 偏誤。簡單隨機、分層、系統、群集抽樣</p>
+<p>例：只調查圖書館學生估全校讀書時數 → 高估，選擇偏誤</p>
+</div><div class="card"><h3>7.3 點估計 Point Estimation</h3>
+<p>x̄ 估 μ，s 估 σ（除以 n-1，因為用 x̄ 代替 μ 會低估，自由度 n-1），p̄ 估 p</p>
+<p>估計量是方法，估計值是數字。每次抽樣結果不同，所以需要抽樣分配</p>
+</div><div class="card"><h3>7.5 x̄ 抽樣分配與中央極限定理</h3>
+<p>記號：x̄ ~ N(μ, σ²/n)（近似）</p>
+<p>E(x̄)=μ，標準誤 σ/√n。母體常態或 n≥30 → x̄ 近似常態（CLT）</p>
+<p>由來：Var(x̄)=Var(總和)/n²=nσ²/n²=σ²/n</p>
+<p class="q">題目：μ=100, σ=15, n=25. P(x̄&gt;103)?</p>
+<p class="tr">中譯：母體平均 100、標準差 15、抽 25，樣本平均超過 103？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：sample mean（樣本平均）→ x̄ 分配</p>
+<p class="step">第 1 步，標準誤=15/√25=3</p>
+<p class="step">第 2 步，z=(103-100)/3=1</p>
+<p class="step">第 3 步，P(z&gt;1)=<b style="color:#dc2626;font-size:21px">0.1587</b></p>
+<p>常錯：問個人用 σ，問平均用 σ/√n</p>
+</div><div class="card"><h3>7.6 p̄ 抽樣分配</h3>
+<p>記號：p̄ ~ N(p, p(1-p)/n)（近似）</p>
+<p>E(p̄)=p，標準誤 √[p(1-p)/n]，np≥5 且 n(1-p)≥5 近似常態</p>
+<p>由來：p̄=X/n，X 二項，Var(p̄)=p(1-p)/n。p 同時是比例也是單人機率</p>
+<p class="q">題目：p=0.5, n=100. P(p̄&gt;0.6)?</p>
+<p class="tr">中譯：真比例 0.5、抽 100，樣本比例超過 0.6？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：sample proportion（樣本比例）→ p̄ 分配</p>
+<p class="step">第 1 步，檢查 np=50≥5，n(1-p)=50≥5 ✓</p>
+<p class="step">第 2 步，標準誤=√(0.5×0.5/100)=0.05</p>
+<p class="step">第 3 步，z=(0.6-0.5)/0.05=2</p>
+<p class="step">第 4 步，P(z&gt;2)=<b style="color:#dc2626;font-size:21px">0.0228</b></p>
+</div><div class="card"><h3>7.7 點估計量性質</h3>
+<p>不偏：E(估計量)=參數。有效：變異數較小。一致：n 越大越接近參數</p>
+<p>x̄ 不偏且常態下最有效；s² 除 n-1 才不偏</p>
+</div><h2>8-1 區間估計（σ 已知）</h2>
+<p>公式：x̄ ± z·σ/√n</p>
+<p>z 值：90% 用 1.645，95% 用 1.96，99% 用 2.576</p>
+<p>邊際誤差 E=zσ/√n（把握倍數 × 標準誤）</p>
+<p>樣本數 n=(zσ/E)²，無條件進位</p>
+<p class="q">題目：x̄=80, σ=12, n=36. 95% CI? σ=10,E=2,95% required n?</p>
+<p class="tr">中譯：x̄=80、σ=12、n=36 求 95% 區間；σ=10、誤差 2、95% 需抽多少？</p>
+<p class="sol">詳解：</p>
+<p class="judge">判別：confidence interval（信賴區間），σ 已知</p>
+<p class="step">第 1 步，95% 用 z=1.96，標準誤=12/√36=2</p>
+<p class="step">第 2 步，E=1.96×2=3.92，區間 80±3.92=(76.08, 83.92)</p>
+<p class="step">第 3 步，n=(1.96×10/2)²=96.04 → 進位 97</p>
+<p class="step">第 4 步，結果 <b style="color:#dc2626;font-size:21px">(76.08, 83.92)，n=97</b></p>
+<p>正確解讀：方法重複做 100 次，約 95 次區間包住 μ。錯誤解讀：μ 有 95% 機率在這區間內（μ 是固定值）</p>
+<p>寬度影響：信賴水準↑區間寬，n↑區間窄，σ↑區間寬</p>
+<h2>考前判別口訣</h2>
+<p>有 n、p → 二項</p>
+<p>平均率 → 卜瓦松</p>
+<p>不放回 → 超幾何</p>
+<p>等機率 → 均勻</p>
+<p>鐘形 → 常態查 z</p>
+<p>等時間 → 指數</p>
+<p>sample mean（樣本平均）→ x̄ 分配</p>
+<p>sample proportion（樣本比例）→ p̄ 分配</p>
+<p>confidence interval → x̄ ± zσ/√n</p>
+<h2>附錄：標準常態表怎麼查</h2>
+<p>查表查的是 P(Z ≤ z)，左邊累積面積。</p>
+<p>步驟：</p>
+<p class="step">第 1 步，z 拆整數+小數第一位找列，小數第二位找行</p>
+<p class="step">第 2 步，例 z=1.96：找 1.9 列、0.06 行，交叉得 0.9750</p>
+<p class="step">第 3 步，P(Z&gt;1.96)=1-0.9750=0.0250</p>
+<p class="step">第 4 步，負數用對稱：P(Z&lt;-1.96)=P(Z&gt;1.96)=0.0250</p>
+<p>常用值：</p>
+<p class="li">• z=0 → 0.5000</p>
+<p class="li">• z=1.00 → 0.8413</p>
+<p class="li">• z=1.28 → 0.8997（約 90%）</p>
+<p class="li">• z=1.645 → 0.9500（90% 區間用）</p>
+<p class="li">• z=1.96 → 0.9750（95% 區間用）</p>
+<p class="li">• z=2.00 → 0.9772</p>
+<p class="li">• z=2.576 → 0.9950（99% 區間用）</p>
+<p>需要查表的地方：常態、常態近似二項、x̄ 分配、p̄ 分配、區間估計選 z。不用查表：二項、卜瓦松、超幾何、均勻、指數（直接代公式）。</p>
+<div class="card"><h3>標準常態累積表 P(Z ≤ z)</h3>
+<table>
+<tr><th>z</th><th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th><th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th></tr>
+<tr><td>0.0</td><td>0.5000</td><td>0.5040</td><td>0.5080</td><td>0.5120</td><td>0.5160</td><td>0.5199</td><td>0.5239</td><td>0.5279</td><td>0.5319</td><td>0.5359</td></tr>
+<tr><td>0.1</td><td>0.5398</td><td>0.5438</td><td>0.5478</td><td>0.5517</td><td>0.5557</td><td>0.5596</td><td>0.5636</td><td>0.5675</td><td>0.5714</td><td>0.5753</td></tr>
+<tr><td>0.2</td><td>0.5793</td><td>0.5832</td><td>0.5871</td><td>0.5910</td><td>0.5948</td><td>0.5987</td><td>0.6026</td><td>0.6064</td><td>0.6103</td><td>0.6141</td></tr>
+<tr><td>0.3</td><td>0.6179</td><td>0.6217</td><td>0.6255</td><td>0.6293</td><td>0.6331</td><td>0.6368</td><td>0.6406</td><td>0.6443</td><td>0.6480</td><td>0.6517</td></tr>
+<tr><td>0.4</td><td>0.6554</td><td>0.6591</td><td>0.6628</td><td>0.6664</td><td>0.6700</td><td>0.6736</td><td>0.6772</td><td>0.6808</td><td>0.6844</td><td>0.6879</td></tr>
+<tr><td>0.5</td><td>0.6915</td><td>0.6950</td><td>0.6985</td><td>0.7019</td><td>0.7054</td><td>0.7088</td><td>0.7123</td><td>0.7157</td><td>0.7190</td><td>0.7224</td></tr>
+<tr><td>0.6</td><td>0.7257</td><td>0.7291</td><td>0.7324</td><td>0.7357</td><td>0.7389</td><td>0.7422</td><td>0.7454</td><td>0.7486</td><td>0.7517</td><td>0.7549</td></tr>
+<tr><td>0.7</td><td>0.7580</td><td>0.7611</td><td>0.7642</td><td>0.7673</td><td>0.7704</td><td>0.7734</td><td>0.7764</td><td>0.7794</td><td>0.7823</td><td>0.7852</td></tr>
+<tr><td>0.8</td><td>0.7881</td><td>0.7910</td><td>0.7939</td><td>0.7967</td><td>0.7995</td><td>0.8023</td><td>0.8051</td><td>0.8078</td><td>0.8106</td><td>0.8133</td></tr>
+<tr><td>0.9</td><td>0.8159</td><td>0.8186</td><td>0.8212</td><td>0.8238</td><td>0.8264</td><td>0.8289</td><td>0.8315</td><td>0.8340</td><td>0.8365</td><td>0.8389</td></tr>
+<tr><td>1.0</td><td>0.8413</td><td>0.8438</td><td>0.8461</td><td>0.8485</td><td>0.8508</td><td>0.8531</td><td>0.8554</td><td>0.8577</td><td>0.8599</td><td>0.8621</td></tr>
+<tr><td>1.1</td><td>0.8643</td><td>0.8665</td><td>0.8686</td><td>0.8708</td><td>0.8729</td><td>0.8749</td><td>0.8770</td><td>0.8790</td><td>0.8810</td><td>0.8830</td></tr>
+<tr><td>1.2</td><td>0.8849</td><td>0.8869</td><td>0.8888</td><td>0.8907</td><td>0.8925</td><td>0.8944</td><td>0.8962</td><td>0.8980</td><td>0.8997</td><td>0.9015</td></tr>
+<tr><td>1.3</td><td>0.9032</td><td>0.9049</td><td>0.9066</td><td>0.9082</td><td>0.9099</td><td>0.9115</td><td>0.9131</td><td>0.9147</td><td>0.9162</td><td>0.9177</td></tr>
+<tr><td>1.4</td><td>0.9192</td><td>0.9207</td><td>0.9222</td><td>0.9236</td><td>0.9251</td><td>0.9265</td><td>0.9279</td><td>0.9292</td><td>0.9306</td><td>0.9319</td></tr>
+<tr><td>1.5</td><td>0.9332</td><td>0.9345</td><td>0.9357</td><td>0.9370</td><td>0.9382</td><td>0.9394</td><td>0.9406</td><td>0.9418</td><td>0.9429</td><td>0.9441</td></tr>
+<tr><td>1.6</td><td>0.9452</td><td>0.9463</td><td>0.9474</td><td>0.9484</td><td>0.9495</td><td>0.9505</td><td>0.9515</td><td>0.9525</td><td>0.9535</td><td>0.9545</td></tr>
+<tr><td>1.7</td><td>0.9554</td><td>0.9564</td><td>0.9573</td><td>0.9582</td><td>0.9591</td><td>0.9599</td><td>0.9608</td><td>0.9616</td><td>0.9625</td><td>0.9633</td></tr>
+<tr><td>1.8</td><td>0.9641</td><td>0.9649</td><td>0.9656</td><td>0.9664</td><td>0.9671</td><td>0.9678</td><td>0.9686</td><td>0.9693</td><td>0.9699</td><td>0.9706</td></tr>
+<tr><td>1.9</td><td>0.9713</td><td>0.9719</td><td>0.9726</td><td>0.9732</td><td>0.9738</td><td>0.9744</td><td>0.9750</td><td>0.9756</td><td>0.9761</td><td>0.9767</td></tr>
+<tr><td>2.0</td><td>0.9772</td><td>0.9778</td><td>0.9783</td><td>0.9788</td><td>0.9793</td><td>0.9798</td><td>0.9803</td><td>0.9808</td><td>0.9812</td><td>0.9817</td></tr>
+<tr><td>2.1</td><td>0.9821</td><td>0.9826</td><td>0.9830</td><td>0.9834</td><td>0.9838</td><td>0.9842</td><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr>
+<tr><td>2.2</td><td>0.9861</td><td>0.9864</td><td>0.9868</td><td>0.9871</td><td>0.9875</td><td>0.9878</td><td>0.9881</td><td>0.9884</td><td>0.9887</td><td>0.9890</td></tr>
+<tr><td>2.3</td><td>0.9893</td><td>0.9896</td><td>0.9898</td><td>0.9901</td><td>0.9904</td><td>0.9906</td><td>0.9909</td><td>0.9911</td><td>0.9913</td><td>0.9916</td></tr>
+<tr><td>2.4</td><td>0.9918</td><td>0.9920</td><td>0.9922</td><td>0.9925</td><td>0.9927</td><td>0.9929</td><td>0.9931</td><td>0.9932</td><td>0.9934</td><td>0.9936</td></tr>
+<tr><td>2.5</td><td>0.9938</td><td>0.9940</td><td>0.9941</td><td>0.9943</td><td>0.9945</td><td>0.9946</td><td>0.9948</td><td>0.9949</td><td>0.9951</td><td>0.9952</td></tr>
+<tr><td>2.6</td><td>0.9953</td><td>0.9955</td><td>0.9956</td><td>0.9957</td><td>0.9959</td><td>0.9960</td><td>0.9961</td><td>0.9962</td><td>0.9963</td><td>0.9964</td></tr>
+<tr><td>2.7</td><td>0.9965</td><td>0.9966</td><td>0.9967</td><td>0.9968</td><td>0.9969</td><td>0.9970</td><td>0.9971</td><td>0.9972</td><td>0.9973</td><td>0.9974</td></tr>
+<tr><td>2.8</td><td>0.9974</td><td>0.9975</td><td>0.9976</td><td>0.9977</td><td>0.9977</td><td>0.9978</td><td>0.9979</td><td>0.9979</td><td>0.9980</td><td>0.9981</td></tr>
+<tr><td>2.9</td><td>0.9981</td><td>0.9982</td><td>0.9982</td><td>0.9983</td><td>0.9984</td><td>0.9984</td><td>0.9985</td><td>0.9985</td><td>0.9986</td><td>0.9986</td></tr>
+<tr><td>3.0</td><td>0.9987</td><td>0.9987</td><td>0.9987</td><td>0.9988</td><td>0.9988</td><td>0.9989</td><td>0.9989</td><td>0.9989</td><td>0.9990</td><td>0.9990</td></tr>
+<tr><td>3.1</td><td>0.9990</td><td>0.9991</td><td>0.9991</td><td>0.9991</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9993</td><td>0.9993</td></tr>
+<tr><td>3.2</td><td>0.9993</td><td>0.9993</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr>
+<tr><td>3.3</td><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9997</td></tr>
+<tr><td>3.4</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9998</td></tr>
+</table></body></html></div>
